@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projetos de Robótica - Nossos Alunos</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #4cc9f0;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4bb543;
+            --robotics: #2d3748;
+            /* Preto para robótica */
+            --reinforcement: #48bb78;
+            /* Verde para reforço */
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --radius: 10px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fb;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 20px 0;
+            box-shadow: var(--shadow);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo i {
+            font-size: 2rem;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .logo span {
+            font-weight: 300;
+        }
+
+        .welcome-message {
+            text-align: center;
+            margin-top: 10px;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 60px 0;
+            text-align: center;
+            background: linear-gradient(rgba(67, 97, 238, 0.05), rgba(67, 97, 238, 0.05));
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: #555;
+        }
+
+        .search-box {
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 15px 20px;
+            border-radius: 50px;
+            border: 2px solid #e0e0e0;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(76, 201, 240, 0.3);
+        }
+
+        .search-box i {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #777;
+        }
+
+        /* Filter Section */
+        .filters-container {
+            margin: 30px 0;
+        }
+
+        .filter-group {
+            margin-bottom: 20px;
+        }
+
+        .filter-group h3 {
+            text-align: center;
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background-color: white;
+            border: 2px solid #e0e0e0;
+            padding: 10px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .filter-btn.robotics.active {
+            background-color: var(--robotics);
+            border-color: var(--robotics);
+        }
+
+        .filter-btn.reinforcement.active {
+            background-color: var(--reinforcement);
+            border-color: var(--reinforcement);
+        }
+
+        /* Student Grid */
+        .section-title {
+            text-align: center;
+            margin: 50px 0 30px;
+            color: var(--secondary);
+            font-size: 2rem;
+        }
+
+        .students-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 60px;
+        }
+
+        .student-card {
+            background: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            transform: translateY(0);
+        }
+
+        .student-card:hover {
+            transform: translateY(-8px) scale(1.01);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .student-img {
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 4rem;
+        }
+
+        .student-info {
+            padding: 20px;
+        }
+
+        .student-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+            color: var(--secondary);
+        }
+
+        .student-info p {
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+
+        .student-projects {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            font-size: 0.9rem;
+        }
+
+        .projects-count {
+            background-color: var(--accent);
+            color: white;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+
+        .view-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: var(--radius);
+            cursor: pointer;
+            font-weight: 500;
+            transition: background-color 0.3s ease;
+        }
+
+        .view-btn:hover {
+            background-color: var(--secondary);
+        }
+
+        .delete-student-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: #ff6b6b;
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .student-card:hover .delete-student-btn {
+            opacity: 1;
+        }
+
+        .delete-student-btn:hover {
+            background-color: #ff5252;
+        }
+
+        /* Project Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 50px auto;
+            width: 90%;
+            max-width: 900px;
+            border-radius: var(--radius);
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.3);
+            animation: modalOpen 0.4s ease;
+        }
+
+        @keyframes modalOpen {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            padding: 20px 25px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h2 {
+            color: var(--secondary);
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #777;
+            transition: color 0.3s ease;
+        }
+
+        .close-btn:hover {
+            color: var(--dark);
+        }
+
+        .modal-body {
+            padding: 25px;
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            /* 16:9 Aspect Ratio */
+            height: 0;
+            margin-bottom: 20px;
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .project-details {
+            margin-top: 20px;
+        }
+
+        .project-details h3 {
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+
+        .project-details p {
+            color: #555;
+            line-height: 1.7;
+        }
+
+        /* Projects List in Modal */
+        .projects-list {
+            margin-top: 25px;
+        }
+
+        .projects-list h4 {
+            color: var(--secondary);
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .project-item {
+            padding: 15px;
+            border: 1px solid #e0e0e0;
+            border-radius: var(--radius);
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .project-item:hover {
+            background-color: #f8f9fa;
+            border-color: var(--accent);
+        }
+
+        .project-item.active {
+            background-color: rgba(67, 97, 238, 0.1);
+            border-color: var(--primary);
+        }
+
+        .project-item h5 {
+            color: var(--secondary);
+            margin-bottom: 5px;
+        }
+
+        .project-item p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 40px 0 20px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .footer-section h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: #bbb;
+            margin-bottom: 10px;
+            display: block;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: #333;
+            border-radius: 50%;
+            transition: background-color 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            background-color: var(--primary);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        /* Loading */
+        .loading {
+            text-align: center;
+            padding: 30px;
+            color: #666;
+            grid-column: 1 / -1;
+        }
+
+        .loading i {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+            grid-column: 1 / -1;
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: #ccc;
+        }
+
+        /* WhatsApp Button */
+        .whatsapp-button {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 60px;
+            height: 60px;
+            background-color: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+            z-index: 100;
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+
+        .whatsapp-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 25px rgba(37, 211, 102, 0.6);
+        }
+
+        .whatsapp-button i {
+            color: white;
+            font-size: 30px;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 15px rgba(37, 211, 102, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            .modal-content {
+                width: 95%;
+                margin: 20px auto;
+            }
+
+            .filters {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .filter-btn {
+                width: 100%;
+                max-width: 250px;
+            }
+            
+            .whatsapp-button {
+                bottom: 20px;
+                right: 20px;
+                width: 55px;
+                height: 55px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-robot" aria-hidden="true"></i>
+                    <h1>Foco<span>Ensino</span></h1>
+                </div>
+            </div>
+            <div class="welcome-message">
+                <p>Projetos desenvolvidos por nossos alunos</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h2>Projetos dos Alunos</h2>
+            <p>Explore os incríveis projetos desenvolvidos pelos nossos alunos. Cada projeto
+                representa criatividade, inovação e aprendizado.</p>
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Buscar aluno ou projeto...">
+                <i class="fas fa-search" aria-hidden="true"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filters -->
+    <section class="container filters-container">
+        <div class="filter-group">
+            <h3>Selecione o Curso</h3>
+            <div class="filters" id="courseFilters">
+                <button class="filter-btn active" data-filter="all">Todos</button>
+                <button class="filter-btn robotics" data-filter="robotics">Robótica</button>
+                <button class="filter-btn reinforcement" data-filter="reinforcement">Reforço</button>
+            </div>
+        </div>
+
+        <div class="filter-group">
+            <h3>Selecione o Período</h3>
+            <div class="filters" id="periodFilters">
+                <button class="filter-btn active" data-filter="all">Todos</button>
+                <button class="filter-btn" data-filter="segunda">Segunda</button>
+                <button class="filter-btn" data-filter="terca">Terça</button>
+                <button class="filter-btn" data-filter="quarta">Quarta</button>
+                <button class="filter-btn" data-filter="quinta">Quinta</button>
+                <button class="filter-btn" data-filter="sexta">Sexta</button>
+                <button class="filter-btn" data-filter="sabado">Sábado</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Students Section -->
+    <section class="container">
+        <h2 class="section-title">Nossos Alunos</h2>
+        <div class="students-grid" id="studentsGrid">
+            <div class="loading">
+                <i class="fas fa-spinner fa-spin" aria-hidden="true"></i>
+                <p>Carregando projetos...</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Modal -->
+    <div class="modal" id="projectModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Projeto de Robótica</h2>
+                <button class="close-btn" id="closeModal" aria-label="Fechar modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="video-container">
+                    <div id="noVideoMessage" style="display: none; text-align: center; padding: 40px; color: #666;">
+                        <i class="fas fa-video-slash" style="font-size: 3rem; margin-bottom: 15px;"></i>
+                        <h3>Este projeto ainda não possui vídeo</h3>
+                        <p>Em breve será adicionado um vídeo demonstrativo deste projeto.</p>
+                    </div>
+                    <iframe id="projectVideo" src="" title="Projeto de Robótica"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen loading="lazy"></iframe>
+                </div>
+                <div class="project-details">
+                    <h3>Sobre o Projeto</h3>
+                    <p id="projectDescription">Descrição do projeto será carregada aqui.</p>
+                </div>
+                <div class="projects-list" id="projectsList">
+                    <!-- Lista de projetos será preenchida via JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- WhatsApp Button -->
+    <a href="https://api.whatsapp.com/send/?phone=5511935362289&text=Oi%21+Quero+agendar+a+avalia%C3%A7%C3%A3o+diagn%C3%B3stica&type=phone_number&app_absent=0" 
+       target="_blank" class="whatsapp-button" aria-label="Entrar em contato via WhatsApp">
+        <i class="fab fa-whatsapp" aria-hidden="true"></i>
+    </a>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Robótica Escolar</h3>
+                    <p>Plataforma para exibição dos projetos desenvolvidos pelos alunos, permitindo que os pais
+                        acompanhem o progresso de seus filhos.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contato</h3>
+                    <p><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Avenida Nove de Julho, 503 - Poá</p>
+
+                    <p>
+                        <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                        <a href="https://api.whatsapp.com/send/?phone=5511935362289&text=Oi%21+Quero+agendar+a+avalia%C3%A7%C3%A3o+diagn%C3%B3stica&type=phone_number&app_absent=0"
+                            target="_blank">
+                            (11) 93536-2289 - Falar no WhatsApp
+                        </a>
+                    </p>
+
+                    <p>
+                        <i class="fab fa-instagram" aria-hidden="true"></i>
+                        <a href="https://www.instagram.com/foco_ensino__reforco_escolar/" target="_blank">
+                            @foco_ensino__reforco_escolar
+                        </a>
+                    </p>
+                </div>
+
+            </div>
+            <div class="copyright">
+                &copy; 2025 Robótica Escolar. Todos os direitos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Firebase SDK -->
+    <script type="module">
+        // Import the functions you need from the SDKs you need
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getDatabase, ref, onValue, remove } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+        // Your web app's Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyCgPGloxeQrjwVfXPYWk8YYnnHbOdeVkFY",
+            authDomain: "plataforma-nova-87039.firebaseapp.com",
+            databaseURL: "https://plataforma-nova-87039-default-rtdb.firebaseio.com",
+            projectId: "plataforma-nova-87039",
+            storageBucket: "plataforma-nova-87039.firebasestorage.app",
+            messagingSenderId: "516370878767",
+            appId: "1:516370878767:web:71bb891110d813394391da"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const database = getDatabase(app);
+
+        // Elementos DOM
+        const studentsGrid = document.getElementById('studentsGrid');
+        const projectModal = document.getElementById('projectModal');
+        const closeModal = document.getElementById('closeModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const projectVideo = document.getElementById('projectVideo');
+        const projectDescription = document.getElementById('projectDescription');
+        const projectsList = document.getElementById('projectsList');
+        const searchInput = document.getElementById('searchInput');
+        const courseFilterButtons = document.querySelectorAll('#courseFilters .filter-btn');
+        const periodFilterButtons = document.querySelectorAll('#periodFilters .filter-btn');
+        const noVideoMessage = document.getElementById('noVideoMessage');
+
+        // Estado da aplicação
+        let students = {};
+        let currentCourseFilter = 'all';
+        let currentPeriodFilter = 'all';
+        let currentStudentId = null;
+        let debounceTimer;
+
+        // Carregar dados do Firebase
+        function loadStudents() {
+            const studentsRef = ref(database, 'students');
+
+            onValue(studentsRef, (snapshot) => {
+                students = snapshot.val() || {};
+                renderStudents();
+            });
+        }
+
+        // Filtrar e renderizar alunos
+        function renderStudents() {
+            studentsGrid.innerHTML = '';
+
+            if (Object.keys(students).length === 0) {
+                studentsGrid.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-robot" aria-hidden="true"></i>
+                        <h3>Nenhum projeto cadastrado</h3>
+                        <p>Os projetos dos alunos serão exibidos aqui em breve.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            let hasVisibleStudents = false;
+
+            Object.keys(students).forEach(studentId => {
+                const student = students[studentId];
+                const projectsCount = student.projects ? student.projects.length : 0;
+
+                // Aplicar filtros de curso
+                if (currentCourseFilter !== 'all' && student.course !== currentCourseFilter) {
+                    return;
+                }
+
+                // Aplicar filtros de período
+                if (currentPeriodFilter !== 'all' && student.period !== currentPeriodFilter) {
+                    return;
+                }
+
+                // Aplicar busca
+                const searchTerm = searchInput.value.toLowerCase();
+                if (searchTerm &&
+                    !student.name.toLowerCase().includes(searchTerm) &&
+                    !student.grade.toLowerCase().includes(searchTerm) &&
+                    !hasProjectWithTerm(student.projects, searchTerm)) {
+                    return;
+                }
+
+                hasVisibleStudents = true;
+
+                // Determinar a cor baseada no curso
+                let cardColor = '#4361ee'; // Azul padrão
+                if (student.course === 'robotics') {
+                    cardColor = '#2d3748'; // Preto para robótica
+                } else if (student.course === 'reinforcement') {
+                    cardColor = '#48bb78'; // Verde para reforço
+                }
+
+                const studentCard = document.createElement('div');
+                studentCard.className = 'student-card';
+                studentCard.innerHTML = `
+                    <div class="student-img" style="background-color: ${cardColor};">
+                        <i class="fas fa-user-graduate" aria-hidden="true"></i>
+                    </div>
+
+                    <div class="student-info">
+                        <h3>${student.name}</h3>
+                        <p>${student.grade} - ${student.period}</p>
+                        <div class="student-projects">
+                            <span class="projects-count">${projectsCount} projeto(s)</span>
+                            <button class="view-btn" data-id="${studentId}">Ver Projetos</button>
+                        </div>
+                    </div>
+                `;
+
+                studentsGrid.appendChild(studentCard);
+            });
+
+            if (!hasVisibleStudents) {
+                studentsGrid.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-search" aria-hidden="true"></i>
+                        <h3>Nenhum aluno encontrado</h3>
+                        <p>Tente ajustar os filtros ou termos de busca.</p>
+                    </div>
+                `;
+            } else {
+                // Adicionar event listeners aos botões de visualização
+                document.querySelectorAll('.view-btn').forEach(button => {
+                    button.addEventListener('click', function () {
+                        const studentId = this.getAttribute('data-id');
+                        openStudentProjects(studentId);
+                    });
+                });
+
+                // Adicionar event listeners aos botões de exclusão
+                document.querySelectorAll('.delete-student-btn').forEach(button => {
+                    button.addEventListener('click', function (e) {
+                        e.stopPropagation();
+                        const studentId = this.getAttribute('data-id');
+                        deleteStudent(studentId);
+                    });
+                });
+            }
+        }
+
+        // Excluir aluno
+        function deleteStudent(studentId) {
+            if (confirm('Tem certeza que deseja excluir este aluno e todos os seus projetos?')) {
+                const studentRef = ref(database, 'students/' + studentId);
+                remove(studentRef)
+                    .then(() => {
+                        alert('Aluno excluído com sucesso!');
+                        loadStudents(); // Recarregar a lista
+                    })
+                    .catch((error) => {
+                        alert('Erro ao excluir aluno: ' + error.message);
+                    });
+            }
+        }
+
+        // Verificar se algum projeto contém o termo de busca
+        function hasProjectWithTerm(projects, term) {
+            if (!projects) return false;
+
+            return projects.some(project =>
+                project.title.toLowerCase().includes(term) ||
+                project.description.toLowerCase().includes(term)
+            );
+        }
+
+        // Abrir modal com projetos do aluno
+        function openStudentProjects(studentId) {
+            const student = students[studentId];
+            currentStudentId = studentId;
+
+            if (student && student.projects && student.projects.length > 0) {
+                // Mostrar o primeiro projeto por padrão
+                const project = student.projects[0];
+
+                modalTitle.textContent = `${student.name} - ${student.grade}`;
+                
+                // Verificar se o projeto tem videoId
+                if (!project.videoId) {
+                    projectVideo.style.display = 'none';
+                    noVideoMessage.style.display = 'block';
+                } else {
+                    projectVideo.src = `https://www.youtube.com/embed/${project.videoId}`;
+                    projectVideo.style.display = 'block';
+                    noVideoMessage.style.display = 'none';
+                }
+                
+                projectDescription.textContent = project.description;
+
+                // Preencher lista de projetos
+                projectsList.innerHTML = `
+                    <h4>Projetos deste aluno (${student.projects.length})</h4>
+                    ${student.projects.map((proj, index) => `
+                        <div class="project-item ${index === 0 ? 'active' : ''}" data-index="${index}">
+                            <h5>${proj.title}</h5>
+                            <p>${proj.description.substring(0, 100)}${proj.description.length > 100 ? '...' : ''}</p>
+                        </div>
+                    `).join('')}
+                `;
+
+                // Adicionar event listeners aos itens da lista
+                document.querySelectorAll('.project-item').forEach(item => {
+                    item.addEventListener('click', function () {
+                        const projectIndex = parseInt(this.getAttribute('data-index'));
+                        switchProject(projectIndex);
+
+                        // Atualizar estado ativo
+                        document.querySelectorAll('.project-item').forEach(i => i.classList.remove('active'));
+                        this.classList.add('active');
+                    });
+                });
+
+                projectModal.style.display = 'block';
+            }
+        }
+
+        // Alternar entre projetos do aluno
+        function switchProject(projectIndex) {
+            const student = students[currentStudentId];
+            const project = student.projects[projectIndex];
+
+            modalTitle.textContent = `${student.name} - ${project.title}`;
+            
+            // Verificar se o projeto tem videoId
+            if (!project.videoId) {
+                projectVideo.style.display = 'none';
+                noVideoMessage.style.display = 'block';
+            } else {
+                projectVideo.src = `https://www.youtube.com/embed/${project.videoId}`;
+                projectVideo.style.display = 'block';
+                noVideoMessage.style.display = 'none';
+            }
+            
+            projectDescription.textContent = project.description;
+        }
+
+        // Fechar modal
+        closeModal.addEventListener('click', function () {
+            projectModal.style.display = 'none';
+            projectVideo.src = ''; // Para parar o vídeo
+        });
+
+        // Fechar modal ao clicar fora
+        window.addEventListener('click', function (event) {
+            if (event.target === projectModal) {
+                projectModal.style.display = 'none';
+                projectVideo.src = '';
+            }
+        });
+
+        // Configurar filtros de curso
+        courseFilterButtons.forEach(button => {
+            button.addEventListener('click', function () {
+                courseFilterButtons.forEach(btn => btn.classList.remove('active'));
+                this.classList.add('active');
+                currentCourseFilter = this.getAttribute('data-filter');
+                renderStudents();
+            });
+        });
+
+        // Configurar filtros de período
+        periodFilterButtons.forEach(button => {
+            button.addEventListener('click', function () {
+                periodFilterButtons.forEach(btn => btn.classList.remove('active'));
+                this.classList.add('active');
+                currentPeriodFilter = this.getAttribute('data-filter');
+                renderStudents();
+            });
+        });
+
+        // Configurar busca com debounce
+        searchInput.addEventListener('input', function () {
+            clearTimeout(debounceTimer);
+            debounceTimer = setTimeout(renderStudents, 300);
+        });
+
+        // Inicializar a página
+        document.addEventListener('DOMContentLoaded', function () {
+            loadStudents();
+        });
+    </script>
+</body>
+
+</html>
